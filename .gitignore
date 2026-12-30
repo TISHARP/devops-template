@@ -1,0 +1,25 @@
+
+#Linting
+.ruff_cache/
+
+# Python
+*.py[cod]
+.venv/
+venv/
+__pycache__/
+.pytest_cache/
+
+# General
+.env
+.env.*
+!.env.sample
+*.pem
+*.key
+
+# Node
+node_modules/
+
+# Piping
+target/
+build/
+evidence/
