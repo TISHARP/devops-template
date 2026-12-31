@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "project_name": "devops-template",
+  "artifact": "app.pyz",
+  "tasks": {
+    "setup": [
+      [
+        "python3",
+        "--version"
+      ]
+    ],
+    "format": [
+      [
+        "python3",
+        "-c",
+        "raise SystemExit(\"format gate not implemented yet\")"
+      ]
+    ],
+    "lint": [
+      [
+        "python3",
+        "-c",
+        "raise SystemExit(\"lint gate not implemented yet\")"
+      ]
+    ],
+    "typecheck": null,
+    "unit": [
+      [
+        "python3",
+        "-c",
+        "raise SystemExit(\"unit gate not implemented yet\")"
+      ]
+    ],
+    "integration": [
+      [
+        "python3",
+        "-c",
+        "raise SystemExit(\"integration gate not implemented yet\")"
+      ]
+    ],
+    "coverage": [
+      [
+        "python3",
+        "-c",
+        "raise SystemExit(\"coverage gate not implemented yet\")"
+      ]
+    ],
+    "e2e": null,
+    "performance": null,
+    "build": [
+      [
+        "python3",
+        "-c",
+        "raise SystemExit(\"build gate not implemented yet\")"
+      ]
+    ],
+    "artifact_scan": null,
+    "smoke": [
+      [
+        "python3",
+        "-c",
+        "raise SystemExit(\"smoke gate not implemented yet\")"
+      ]
+    ]
+  },
+  "optional_gate_reasons": {
+    "typecheck": "typecheck is not configured in the initial project contract; review when adapting the template.",
+    "e2e": "e2e is not configured in the initial project contract; review when adapting the template.",
+    "performance": "performance is not configured in the initial project contract; review when adapting the template.",
+    "artifact_scan": "artifact_scan is not configured in the initial project contract; review when adapting the template."
+  }
+}
