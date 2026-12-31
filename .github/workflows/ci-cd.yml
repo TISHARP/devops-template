@@ -1,0 +1,50 @@
+name: CI-CD
+
+on:
+  pull_request:
+  push:
+    branches: ['**']
+    tags-ignore: ['**']
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  repository-validation:
+    name: Repository Validation
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@8e8c483db84b4bee98b60c0593521ed34d9990e8
+        with:
+          persist-credentials: false
+
+      - name: Validate repository structure
+        run: |
+          set -euo pipefail
+
+          required_files=(
+            "README.md"
+            ".gitignore"
+            ".gitattributes"
+            ".editorconfig"
+            "CONTRIBUTING.md"
+            "SECURITY.md"
+            ".github/CODEOWNERS"
+            ".github/pull_request_template.md"
+          )
+
+          for file in "${required_files[@]}"; do
+            if [[ ! -s "$file" ]]; then
+              echo "Missing or empty required file: $file"
+              exit 1
+            fi
+          done
+
+          echo "Repository validation passed."
