@@ -1,12 +1,28 @@
 {
   "schema_version": 1,
-  "project_name": "devops-template",
+  "project_name": "example-python",
   "artifact": "app.pyz",
   "tasks": {
     "setup": [
       [
         "python3",
-        "--version"
+        "-c",
+        "import sys; sys.exit(\"Activate a Python 3.12 virtual environment before running make setup.\") if sys.version_info[:2] != (3, 12) or sys.prefix == sys.base_prefix else None"
+      ],
+      [
+        "python3",
+        "-m",
+        "pip",
+        "--disable-pip-version-check",
+        "install",
+        "-r",
+        "requirements-dev.txt"
+      ],
+      [
+        "python3",
+        "-m",
+        "pip",
+        "check"
       ]
     ],
     "format": [
@@ -50,8 +66,7 @@
     "build": [
       [
         "python3",
-        "-c",
-        "raise SystemExit(\"build gate not implemented yet\")"
+        "devops/demo_build.py"
       ]
     ],
     "artifact_scan": null,
