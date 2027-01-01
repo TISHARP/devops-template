@@ -3,7 +3,7 @@
 .ruff_cache/
 
 # Python
-*.py[cod]
+*.py[codz]
 .venv/
 venv/
 __pycache__/
